@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>志愿讲解员何逵 | 人物故事</title>
+<style>
+:root{
+    --major:#6b4c2e;
+    --minor:#8c6d4a;
+    --accent:#d4b66a;
+    --paper:#f8f4e9;
+    --ink:#3a2c1e;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:'Microsoft YaHei','Noto Serif SC',serif;
+    background:var(--paper) url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 40c0-20 20-20 20 0s-20 20-20 0zm100 100c0-20 20-20 20 0s-20 20-20 0zm-80 10c0-10 10-10 10 0s-10 10-10 0zm60 60c0-10 10-10 10 0s-10 10-10 0z' stroke='%23d4c5a0' stroke-width='1' fill='none' opacity='.15'/%3E%3C/svg%3E");
+    color:var(--ink);
+}
+/* ===== 顶部标题栏 ===== */
+.top-bar{
+    display:flex;align-items:center;
+    background:linear-gradient(135deg,var(--major) 0%,var(--minor) 100%);
+    color:#fff9e6;padding:12px 20px;
+    box-shadow:0 4px 12px rgba(0,0,0,.3);
+    border-bottom:3px solid var(--accent);
+}
+.top-bar .silhouette{
+    width:52px;height:52px;border-radius:50%;
+    background:#fff9e6 url("何逵剪影.jpg") center/cover no-repeat;
+    margin-right:15px;flex-shrink:0;
+}
+.top-bar h1{font-size:2.4em;letter-spacing:1px;text-shadow:2px 2px 8px rgba(0,0,0,.4);}
+.top-bar .subtitle{font-size:1.25em;opacity:.92;margin-left:10px;}
+
+/* ===== 导航 ===== */
+nav{
+    background:linear-gradient(to right,var(--major),var(--minor));
+    position:sticky;top:0;z-index:1000;
+    box-shadow:0 4px 10px rgba(0,0,0,.2);
+    border-bottom:2px solid var(--accent);
+}
+.nav-container{display:flex;justify-content:center;padding:0 20px;}
+.nav-item{
+    color:#fff9e6;text-decoration:none;padding:18px 30px;font-size:1.15em;
+    transition:background .3s;position:relative;font-weight:500;letter-spacing:.5px;
+}
+.nav-item:hover{background:rgba(212,182,106,.15);}
+.nav-item.active{background:rgba(212,182,106,.25);}
+.nav-item.active::after{
+    content:'';position:absolute;bottom:0;left:20%;width:60%;height:3px;background:var(--accent);
+}
+
+/* ===== 首页：点击图标切换照片 ===== */
+.home-section{text-align:center;padding:40px 20px;}
+.gallery-wrapper{              /* ← 新增：让下方人物简介离得远 */
+    margin-bottom:60px;         /* 数值越大越远，可自己再调 */
+}
+.gallery{
+    position:relative;
+    width:100%;
+    max-width:800px;
+    margin:0 auto;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 8px 24px rgba(107,76,46,.15);
+}
+.gallery-main{
+    width:100%;
+    height:420px;
+    object-fit:cover;
+    display:block;
+}
+.thumbs{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin-top:15px;
+    flex-wrap:wrap;
+}
+.thumb{
+    width:60px;
+    height:60px;
+    border-radius:6px;
+    object-fit:cover;
+    cursor:pointer;
+    border:2px solid transparent;
+    transition:all .3s;
+}
+.thumb:hover,
+.thumb.active{
+    border-color:var(--accent);
+    transform:scale(1.1);
+}
+
+/* 人物简介 */
+.bio-box{display:flex;gap:30px;margin-top:40px;text-align:left;}
+.bio-text{flex:1;background:#fffdf6;padding:30px;border-radius:8px;
+box-shadow:0 6px 16px rgba(107,76,46,.15);}
+.bio-text h4{color:var(--major);margin-bottom:15px;font-size:1.3em;}
+.bio-text p{line-height:1.9;color:#5a4a36;text-indent:2em;}
+.bio-video{flex:1;background:#fffdf6;border-radius:8px;overflow:hidden;
+box-shadow:0 6px 16px rgba(107,76,46,.15);}
+.bio-video video{width:100%;height:100%;display:block;}
+
+/* ===== 通用板块 ===== */
+.container{max-width:1200px;margin:0 auto;padding:40px 20px}
+.section{display:none;animation:fadeIn .6s ease-in-out}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+h2.sect-title{color:var(--major);margin-bottom:25px;font-size:2em;text-align:center;}
+
+/* ===== 何逵故事 ===== */
+.story-container{background:#fffdf6;padding:45px;border-radius:8px;
+box-shadow:0 8px 24px rgba(107,76,46,.12);border:1px solid #e8dfc8;position:relative}
+.story-container::before{content:'';position:absolute;top:0;left:0;width:8px;height:100%;
+background:linear-gradient(to bottom,var(--accent),#b08d55)}
+.story-section{margin-bottom:35px;padding-bottom:25px;border-bottom:1px dashed #d4c5a0}
+.story-section:last-child{border-bottom:none;margin-bottom:0}
+.story-section h3{color:var(--major);font-size:1.6em;margin-bottom:20px;display:flex;align-items:center}
+.story-section h3::before{content:'';width:12px;height:12px;background:var(--accent);border-radius:50%;margin-right:15px}
+.story-section p{text-align:justify;line-height:1.9;color:#5a4a36;margin-bottom:15px}
+
+/* ===== 对话何逵 ===== */
+.talk-container{background:#fffdf6;padding:45px;border-radius:8px;
+box-shadow:0 8px 24px rgba(107,76,46,.12);border:1px solid #e8dfc8;}
+.talk-section{margin-bottom:30px}
+.talk-question{font-weight:600;color:var(--major);margin-bottom:8px}
+.talk-answer{
+    text-align:justify;
+    line-height:1.9;
+    color:#5a4a36;
+    margin-bottom:1.5em;
+}
+.talk-img{
+    margin:12px 0 20px;
+    text-align:center;
+}
+.talk-img img{
+    max-width:100%;
+    border-radius:6px;
+    box-shadow:0 4px 12px rgba(107,76,46,.15);
+    cursor:pointer;
+    transition:transform .3s;
+}
+.talk-img img:hover{
+    transform:scale(1.02);
+}
+
+/* ===== 聆听何逵（手动滑动双图） ===== */
+.listen-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:35px;margin-top:30px}
+.listen-card{background:#fffdf6;border:1px solid #e8dfc8;border-radius:8px;overflow:hidden;
+box-shadow:0 6px 16px rgba(107,76,46,.15);transition:all .4s}
+.listen-card:hover{transform:translateY(-8px);box-shadow:0 12px 24px rgba(107,76,46,.2)}
+.listen-card-content{padding:25px}
+.listen-card h3{color:var(--major);font-size:1.4em;margin-bottom:15px;
+border-bottom:2px solid #e8dfc8;padding-bottom:10px}
+.listen-card p{color:#5a4a36;line-height:1.7}
+
+/* 双图滑动容器 */
+.slider-box{position:relative;width:100%;height:220px;overflow:hidden;border-radius:4px}
+.slider-inner{display:flex;width:200%;height:100%;transition:transform .4s ease}
+.slider-inner img{width:50%;height:100%;object-fit:cover;flex-shrink:0;cursor:pointer}
+.slider-btn{position:absolute;top:50%;transform:translateY(-50%);
+width:36px;height:36px;background:rgba(0,0,0,.45);color:#fff;border:none;
+border-radius:50%;font-size:18px;cursor:pointer;z-index:2;transition:background .3s}
+.slider-btn:hover{background:rgba(0,0,0,.7)}
+.slider-btn.prev{left:10px}
+.slider-btn.next{right:10px}
+
+/* ===== 相关报道 ===== */
+.news-list{margin-top:30px}
+.news-item{display:block;background:#fffdf6;padding:30px;margin-bottom:25px;border-radius:8px;
+border-left:5px solid var(--accent);box-shadow:0 5px 15px rgba(107,76,46,.1);
+transition:all .3s;text-decoration:none;color:inherit}
+.news-item:hover{transform:translateX(8px);box-shadow:0 8px 20px rgba(107,76,46,.15)}
+.news-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.news-title{color:var(--major);font-size:1.35em;font-weight:600}
+.news-date{color:var(--minor);font-size:.95em;background:#f5f0e1;padding:4px 10px;border-radius:15px}
+.news-content{color:#5a4a36;line-height:1.8}
+.news-source{text-align:right;font-size:.9em;color:#b08d55;font-style:italic;margin-top:15px}
+
+/* ===== 页脚 ===== */
+footer{background:linear-gradient(135deg,var(--major) 0%,#7a5537 100%);color:#fff9e6;
+text-align:center;padding:30px 0;margin-top:70px;border-top:3px solid var(--accent);font-size:1.05em}
+
+/* ===== 移动端 ===== */
+@media(max-width:768px){
+    .top-bar{flex-direction:column;text-align:center}
+    .nav-container{flex-direction:column}
+    .bio-box{flex-direction:column}
+    .slider-box{height:160px}
+}
+
+/* ===== 图片放大遮罩 ===== */
+#imgModal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.85);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+    cursor:zoom-out;
+}
+#imgModal img{
+    max-width:90vw;
+    max-height:90vh;
+    border-radius:6px;
+    box-shadow:0 8px 32px rgba(0,0,0,.6);
+}
+</style>
+</head>
+<body>
+
+<!-- 顶部标题栏 -->
+<div class="top-bar">
+    <div class="silhouette" title="何逵剪影"></div>
+    <h1>志愿讲解员何逵</h1>
+    <span class="subtitle">人物故事</span>
+</div>
+
+<!-- 导航 -->
+<nav>
+    <div class="nav-container">
+        <a href="#home"      class="nav-item active">首页</a>
+        <a href="#story"      class="nav-item">何逵故事</a>
+        <a href="#talk"       class="nav-item">对话何逵</a>
+        <a href="#listen"     class="nav-item">聆听何逵</a>
+        <a href="#news"       class="nav-item">相关报道</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- ===== 首页：点击图标切换照片 ===== -->
+    <section id="home" class="section active">
+        <h2 class="sect-title">人物风采</h2>
+        <!-- ↓↓↓ 用这一行把图片区包起来，让人物简介离得远 ↓↓↓ -->
+        <div class="gallery-wrapper">
+            <div class="gallery">
+                <img id="galleryMain" class="gallery-main" src="首页轮播1.jpg" alt="何逵在展厅">
+                <div class="thumbs">
+                    <img class="thumb active" src="首页轮播1.jpg" alt="何逵在展厅" onclick="switchImg(this,0)">
+                    <img class="thumb" src="首页轮播2.jpg" alt="何逵与展厅" onclick="switchImg(this,1)">
+                    <img class="thumb" src="首页轮播3.jpg" alt="何逵比赛剪影" onclick="switchImg(this,2)">
+                    <img class="thumb" src="首页轮播4.jpg" alt="何逵在讲解" onclick="switchImg(this,3)">
+                </div>
+            </div>
+        </div>
+
+        <!-- 人物简介 -->
+        <h2 class="sect-title">人物简介</h2>
+        <div class="bio-box">
+            <div class="bio-text">
+                <h4>志愿讲解员 · 何逵</h4>
+                <p>何逵，甘肃兰州人，中国铁路兰州局集团公司兰州车辆段地勤机械师，甘肃省博物馆“金牌志愿讲解员”。17年来利用周末时间累计讲解900余场，把丝路文明、彩陶文化、红色甘肃的故事讲给数十万观众，荣获全国红色故事讲解员大赛“金牌志愿讲解员”称号，是西北地区唯一获此殊荣的志愿者。</p>
+                <p>“两种岗位，同一种坚守”——他用一颗真心，把热爱写进每一次讲述。</p>
+            </div>
+            <div class="bio-video">
+                <video controls poster="何逵视频封面.jpg">
+                    <source src="何逵人物介绍视频.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放。
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 其他板块（原代码未改动，仅复制过来） ===== -->
+    <!-- 何逵故事 -->
+    <section id="story" class="section">
+        <h2 class="sect-title">何逵故事</h2>
+        <div class="video-box" style="margin-bottom:25px;">
+            <video controls style="width:100%;max-height:400px;border-radius:8px;">
+                <source src="何逵故事.mp4" type="video/mp4">
+                您的浏览器不支持视频播放。
+            </video>
+        </div>
+        <div class="story-container">
+            <div class="story-section">
+                <h3>1颗真心，900次讲解，17年坚守</h3>
+                <p>何逵，甘肃兰州人，兰州局集团公司兰州车辆段兰州西动车运用所地勤机械师。日常里，他主要负责动车所工具、材料的收发管理，守护动车安全运行的“后勤防线”。</p>
+                <p>但他更加广为人知的身份，是甘肃省博物馆“金牌志愿讲解员”。周一到周五，同事在所里喊他“何师傅”；周六周日，观众在甘肃省博物馆喊他“何老师”。用他的话来说，这是“两种岗位，同一种坚守”。</p>
+                <p>11月23日，我们在甘肃省博物馆第二次与他见面。正值周日，这个身材魁梧，声音却柔和动听的西北大汉推去上午的讲解场次，接受了我们的采访。</p>
+                <div class="talk-img">
+                    <img src="何逵采访侃侃而谈.jpg" alt="何逵采访侃侃而谈" onclick="openImg(this.src)">
+                </div>
+           </div>     
+           <div class="story-section">
+                <h3>01 渴望被认可的"虚荣心"</h3>
+                <p>何逵认为，自己一开始是带着“虚荣心”参加这份工作的。</p>
+                <p>2008年，全国公共博物馆、纪念馆及爱国主义教育基地等全面向社会免费开放。作为甘肃省内级别最高、馆藏最具影响力的博物馆，甘肃省博物馆迎来了客流量的“小高峰”，何逵与他的小侄子也“凑了个热闹”。参观途中，随行讲解员生动精彩的讲解，深深打动了本就对历史文化满怀热忱的何逵。当得知这名讲解员并非专业从业者，而是省博招募的第一批志愿讲解员时，一个“加入他们”的念头，在他心中悄然萌生。</p>
+                <p>那时，当年的招募已经结束，可为了不错过这个与热爱的历史文化近距离“对话”的机会，何逵直接联系上了省博讲解队的招募老师杜金伟。“说白了就是毛遂自荐吧，有点冒失地就跑到人家办公室去了。”在简单说明了自己的情况和想法后，杜金伟接受了这位年轻人的报名，记下了他的信息。那天以后，何逵开始频繁地跑博物馆、逛展馆、做笔记、背讲稿。但彼时博物馆设施较为简陋，观众也不是很多，坚持了一段时间后，他的热情渐渐减退，去博物馆的次数少了，花在背稿上的时间也随之缩减。</p>
+                <p>杜金伟的一通电话打断了何逵退缩的步伐。“我一接起来，就听到他喊‘何老师’。”何逵回忆道。“这个称呼对我来说还是很惊艳，长这么大还没有人叫过我老师。”这份突如其来的认可让心中已经敲起退堂鼓的何逵感到些许愧疚。他想起那个在办公室里信誓旦旦的自己，想起破格接受他的杜金伟，觉得自己似乎没有完成当时的“诺言”。于是，他再次振作起来。</p>
+                <p>2009年初，何逵通过考核，正式成为甘肃省博物馆志愿讲解队的一员。</p>
+                <div class="talk-img">
+                    <img src="何逵上岗讲解.jpg" alt="何逵上岗讲解" onclick="openImg(this.src)">
+                </div>
+                <p>正式开始志愿讲解后的很长一段时间里，何逵总是有一些“不敢讲”。仅仅掌握讲稿上的内容常常无法满足观众的认知需求，这使得他常常遇到一些“不知道怎么应对”的场面。一些观众会针对个别感兴趣的文物深入提问，追问展品的细节信息；而另一些观众则会直接质疑他讲解内容的准确性，拿出自己了解的史料提出不同看法。这些来自观众的“考验”，让他深刻意识到仅靠固定讲稿远远不够，也倒逼他沉下心补充知识、打磨讲解能力。随着讲解次数增多，他顺着观众的提问开拓视野、补充认知，使得他的知识体系越来越完善，讲解节奏也越来越从容。</p>
+               <p>成功度过志愿讲解的“起步期”之后，讲解成为了何逵生活中常态化的一部分。每个周末，他都会早早来到甘肃省博物馆进行讲解工作。对他而言，志愿讲解的过程就是找寻个人价值的过程。“通俗一点说，就是虚荣心吧！”他笑道。显然，这份“虚荣心”无关功利与炫耀，而是被认可的真切喜悦。当自己的讲解能引发观众的共鸣，当知识的分享能点亮他人对历史文化的热爱，当付出的时间与精力能收获真诚的肯定，何逵坚持的决心就愈发肯定。这份被需要、被看见的感觉，让他倍感充实与满足。</p>
+            </div>
+            <div class="story-section">
+                <h3>02 讲解，又不止讲解</h3>
+                <p>2009年至今，何逵共参与过三个展厅的志愿讲解工作。</p>
+                <p>“学习一个新的展馆，如果只是基础入门，去背那一摞讲稿的话，大多数人用半个月到一个月的时间也就记住了。但这只是一个开始，如何把这些知识记下来，融入自己的知识体系，再用以辅助讲解，要经历非常长的一段时间。”何逵说。</p>
+                <div class="talk-img">
+                    <img src="讲解图片.jpg" alt="讲解图片" onclick="openImg(this.src)">
+                </div>
+                <p>开始时，和绝大多数人一样，何逵也选择了知名度较高、观众人数较多的甘肃丝绸之路文明展进行讲解。这个以丝绸之路为主题、以时间为主线的展厅，堪称甘肃历史的“通史卷”，铜奔马、莲花形玻璃托盏、三彩胡人牵驼俑等著名文物就存放于此。每次讲解时，这些故乡在中华文明长河中留下的璀璨印记——那些跨越千年的器物、那些载入史册的篇章，总是让何逵为自己的家乡从心底里感到骄傲。</p>
+                <p>随着讲解的深入，何逵又将目光投向了甘肃彩陶展。在成为志愿讲解员之前，他和大多数人一样，总觉得那些史前的“坛坛罐罐”朴素无奇，似乎谈不上多少艺术感与审美价值。但当他真正沉下心来查阅资料、追溯文明源流，才猛然发现，这些看似简单的陶器，竟是中华文明的“根”，是现代社会的“基”。</p>
+                <p>“我们现在的生活太丰富了，但是如果顺着时光往前追溯就会发现，如今这般多彩的生活、丰富的物质世界，其实都能在先民的生活里找到源头。而这些陶器，恰恰留下了他们生活的点点滴滴。”谈及此，他的语气中难掩激动。在一次又一次的讲解与探索中，他愈发清晰地看见那条绵延数千年的文明传承链条，也愈发觉得，讲解彩陶展，不是简单地介绍器物形制，而是带着观众穿越时空，触摸文明初生的温度。</p>
+                <div class="talk-img">
+                    <img src="何逵在讲解.jpg" alt="何逵在讲解" onclick="openImg(this.src)">
+                </div>
+                <p>本着对红色文化的由衷热爱，何逵主动承担起红色甘肃展厅的志愿讲解工作。凭借扎实的知识积淀与真挚的情感表达，他在2018年代表甘肃省博物馆征战全国首届“红色故事讲解员大赛”，最终斩获全国第九名的佳绩，成为当时西北地区唯一获此殊荣的“金牌志愿讲解员”。</p>
+                <p>一夜之间，聚光灯与关注纷至沓来，央视新闻、工人日报、铁路网等多家媒体相继对他进行采访，话筒与镜头纷纷对准了这位朴实的西北大汉。面对突如其来的名气，他却始终保持着清醒与谦逊，将这份关注坦诚地描述为“有压力，更有动力”。对他而言，荣誉从不是终点，而是肩上更沉的责任。他始终盼着能把红色故事里最动人的情怀、最深刻的精神内核讲透讲活，让观众在聆听中真切触摸到革命先辈的英勇气概，在回望中读懂那段历史的厚重与滚烫。</p>
+            </div>
+            <div class="story-section">
+                <h3>03 志愿服务是一场"大浪淘沙"</h3>
+                <p>据何逵介绍，目前甘肃省博物馆在册志愿者讲解员约有1000人。但历年来曾注册参与的志愿者总数远不止于此。2008年省博招募的第一批80余名志愿者，如今依然坚守在展厅讲解一线的也仅剩6人。“志愿讲解本就是一场‘大浪淘沙’，能留下来的，无一不是对这份工作抱有极致热爱与坚定执着的人。”对何逵而言，这份坚守早已超越了简单的兴趣，成为贯穿17年生活的一种习惯与责任。</p>
+                <p>他的本职工作是铁路地勤机械师，日常工作繁忙且责任重大，能自由支配的时间本就有限。但从2009年正式上岗至今，他几乎把所有周末都交给了省博，累计讲解场次早已超过900场。我们问他，千百遍重复相似的讲解内容，会不会觉得枯燥？何逵却摇头否认。在他看来，讲解从不是一成不变的“照本宣科”，而是一个持续学习、不断完善的过程。每次讲解前，他都会结合最新查阅的文献资料、观众的潜在需求，调整讲解的侧重点与表达方式。遇到观众提出的新角度疑问，他会把这当作学习契机，事后反复查证、延伸思考，让自己的知识体系愈发完整。这份在探索中不断精进的乐趣，让“重复”变成了“重逢”，每次站在展柜前，都能有新的感悟与收获。</p>
+                <div class="talk-img">
+                    <img src="互动现场.jpg" alt="互动现场" onclick="openImg(this.src)">
+                </div>
+                <p>当然，坚守之路也并非毫无挑战。随着甘肃文旅热度攀升，每逢暑期、节假日等旅游旺季，省博总会涌入大量外地游客，展厅内人头攒动，给讲解秩序与观众安全带来不小压力。但何逵与其他志愿者们早已形成默契，讲解时不仅要传递知识，还会时刻关注现场情况，提醒观众有序参观、注意安全，配合博物馆工作人员做好人流疏导。对他而言，真正的困难从不是这些可应对的现场状况，而是如何在长期坚持中，始终保持对讲解工作的敬畏与热忱，如何在“简单的事情重复做”中，做到“重复的事情认真做”。</p>
+                <p>而支撑他走过17年风雨的，正是这份对历史文化的热爱，以及从工作中收获的价值认同。他深知，志愿讲解员与专业讲解员是相互支撑、相互补充的关系，在旅游旺季专业讲解力量不足时，志愿者们能及时补位，满足更多观众的讲解需求。更重要的是，这份工作让他走出了固化的生活圈，在文化传播的舞台上找到了自我价值——当观众因他的讲解而对甘肃历史产生兴趣，当红色故事引发跨越时空的情感共鸣，当自己的付出被看见、被需要，那种难以言喻的满足感，便成为了坚守下去的最强动力。正如他所说：“做任何事都离不开坚持，志愿讲解更是如此。只要还能站在展厅里，只要还能为文化传承出一份力，我就会一直坚持下去。”</p>
+            </div>
+            <div class="story-section">
+                <h3>04 希望自己最少能干够三十年</h3>
+                <p>“我曾经跟我的志愿者同事开玩笑，要是等到我干满三十年那天，省博能发一张证书给我，我就很高兴了。”这份玩笑里藏着的，是何逵对志愿讲解事业最朴素的热爱与长久的期许。</p>
+                <p>回首17年坚守路，他收获的远不止“金牌志愿讲解员”这份荣誉，更多是藏在日常里的成长与温暖——是从“多年没认真读一本书”到主动泡图书馆查文献、向研究员请教的知识沉淀，是从“不敢讲、怕答错”到能从容应对观众疑问、灵活调整讲解节奏的能力蜕变，更是在文化传播中重新审视自我、找到人生价值的清醒认知。</p>
+                <p>这份收获，也藏在与同路人的相逢里。省博志愿者团队像一个“因热爱而聚”的大家庭，成员来自各行各业，有医生、职员，也有学生、退休老人，年龄跨度从70后到00后。尽管职业、性格各异，但对文博历史的共同热爱，让他们成为彼此成长的伙伴。每逢世界博物馆日、志愿者日，或是年底的交流活动，大家总会聚在一起分享讲解心得、探讨文物故事；前些年参与“志愿者万里行”活动时，和几位老志愿者一同走访外地博物馆，在交流中拓宽视野、碰撞思路，那种因共同热爱而生的默契与快乐，让何逵格外珍惜。“我们这个年纪，交际圈本就容易固化，是志愿讲解让我认识了这么多优秀的人，也让生活多了很多乐趣。”</p> 
+                <div class="talk-img">
+                    <img src="何逵与其他志愿者.jpg" alt="与何逵与其他志愿者" onclick="openImg(this.src)">
+                </div>
+                 <p>更让他动容的，是来自观众与家人的认可。偶尔在网络平台刷到观众为志愿者拍摄的讲解视频，看到评论区里“讲得真好，跟着学到了很多”“甘肃有这样的志愿者太暖心了”之类的评价，何逵总会心头一暖——这是对他工作最朴素也最珍贵的肯定。而他的这份坚持，也在潜移默化中影响着家人。双胞胎女儿小时候，他常带她们去省博，看着孩子们用稚嫩的眼睛观察展厅里的文物与人群，何逵相信，这份对历史文化的敬畏与热爱，早已在孩子心中埋下种子。家人从未因他“把周末都耗在博物馆”而抱怨，反而全力支持，这份理解与包容，也成为他坚守路上最坚实的后盾。</p>
+                 <p>如今，17年的时光已让志愿讲解融入何逵的骨血，成为他生活中不可或缺的一部分。当被问及未来规划，他说得简单又坚定：“核心就是坚持。”至于30年后的那张“证书”，更像是他与自己的一个约定——约定着要继续在展厅里与历史对话，与观众共鸣，在文化传承的路上，一步一个脚印地走下去，直到这里不再需要他的那天。</p>
+            </div>
+                <p>“好好珍惜，别矫情。”这是何逵给未来的自己最朴素的寄语。17年坚守、900场讲解，他的一颗真心始终为博物馆而滚烫。因为热爱，所以坚守；又因为坚守，所以更加热爱。在未来，这份滚烫的初心，将继续在展厅的光影里，续写更长久的温暖故事。</p>
+        </div>
+    </section>
+
+    <!-- 对话何逵 -->
+    <section id="talk" class="section">
+        <h2 class="sect-title">对话何逵</h2>
+        <div class="talk-container">
+            <div class="talk-section">
+              <div class="talk-img">
+                    <img src="对话何逵.jpg" alt="对话何逵" onclick="openImg(this.src)">
+              </div>  
+               <h2 class="talk-answer">01 入行</h2>
+                <div class="talk-answer">
+                    <p>组员：何老师您好，很高兴今天能够有机会采访到您。能够请您先做个简单的自我介绍吗？</p>
+                    <p>何逵：你好，我叫何逵。我的本职工作是中国铁路兰州局集团有限公司兰州车辆段兰州西动车运用所一名动车组机械师，通俗一点说，就是一个修火车的。我的业余时间是在甘肃省博物馆做志愿者讲解工作，这就是目前我个人的一个状况。</p>
+                    <p>组员：那您是怎样了解到"志愿讲解员"这个角色的？</p>
+                    <p>何逵：其实很多人可能知道，2008 年全国公立博物馆开始陆续免费开放，志愿者工作也随之逐步开展。当年 5 月份，甘肃省博物馆在报纸上发布了招募第一批志愿者的公告，但我当时并不知道这个消息。直到 9 月份，我带着家里人去参观省博，在展厅里看到有人给观众讲解，我就跟着听了全程，觉得那位老师讲得非常好。讲解结束后，我和他交流沟通才了解到，他们是 5 月份招募的第一批志愿者，8 月份已经上岗了。我觉得这份工作特别有意义，也和我的个人爱好非常贴近，所以就主动找到了当时省博负责志愿者工作的社教部老师，算是毛遂自荐，说明了自己的情况并表达了加入团队的意愿。之后在老师登记完我的信息后，我就开始做前期准备，包括到展厅了解文物、背诵讲稿等，大概到 2009 年初，我通过考核正式上岗讲解了，大致就是这样的过程。</p>
+              <div class="talk-img">
+                    <img src="讲解.jpg" alt="讲解" onclick="openImg(this.src)">
+              </div>  
+                    <p>组员：在准备加入志愿者讲解队伍的过程中，您觉得最困难的部分是什么？有没有想过放弃？又是什么让您坚持下来了？</p>
+                    <p>何逵：最困难的其实是我既往的工作和生活经历跟文博领域没有任何交集，所以会担心自己能不能融入这个环境，能不能达到博物馆对志愿者的工作要求。另外一个客观问题就是，大量的文物信息、历史知识需要记忆、背诵，甚至还要查阅很多专业资料，这些对我来说难度确实挺大的，需要花费不少时间和功夫，还得向老师请教。现在回头看，这个过程确实有些坎坎坷坷，但也正是因为这段经历，我在成为志愿者的道路上成长非常大，所以并没有真正想过放弃。</p>
+                    <p>组员：您还记得第一次正式参与志愿讲解是什么时候吗？讲的是什么？当时的感受怎么样？</p>
+                    <p>何逵：第一次讲解的具体情况我印象不是很深了，但刚开始讲解的那个阶段，还是有一些记忆点的。比如当时对有些内容的把控、对一些历史信息的了解还不够全面，讲的时候会有些不敢讲，遇到观众提问也不知道该怎么解答，这些都是一开始讲解过程中常遇到的问题。</p>
+                    <p>组员：有没有哪一次让您印象特别深刻的经历？比如观众问了某个您不太了解的问题，或者对某个展品的讲解遇到了困难？</p>
+                    <p>何逵：类似这样的事情其实发生过很多次。大多数时候，观众有着不同的需求和自己的知识体系，当我们讲解的内容和他们的认知有交集或者不同时，很多人就会提出疑问。这些疑问往往是我们之前没有了解过或者没有学习到的角度和内容，一开始确实不知道该怎么应对。但后来讲的时间久了，心态也就变得更平和了，其实这也是一种学习方式，别人从不同角度提出的看法，能为我们提供新的视角，我们可以顺着这些线索去查证、延伸，让自己对事物的认知更加完整。</p>
+             <div class="talk-img">
+                    <img src="单人照.jpg" alt="单人照" onclick="openImg(this.src)">
+              </div>  
+                    <p>组员：度过了起步阶段之后，志愿讲解对您来说是不是成为常态化的事情了？一般会在什么时间参与这项工作？</p>
+                    <p>何逵：其实很长一段时间以来，到博物馆做志愿者讲解已经成为我生活中不可缺少的一部分，而且动力一直很大。这可能分不同阶段，一开始更多是抱着新鲜感，也希望在这样一个平台上享受被别人认可的价值，通俗一点说，就是有点 “虚荣心”。但回头看会发现，每个人在生活、工作和社会交往中，其实都在有意识或无意识地寻找自己的定位、证明自己的价值，本质上就是希望获得他人的认可，这种认可有时会成为一种心灵共鸣，而这种感觉在生活中其实很少能体会到，非常珍贵。志愿者工作让我常常能享受这种感觉，在讲述的时候，很多人会认可我表达的内容和个人表现，甚至会对我讲的历史知识、文物知识产生共鸣，那种满足感和幸福感是难以言喻的，也让我一直坚持下来。另外，做这份工作还能结交来自各行各业、不同性格的人，我们这个年纪交际圈本就容易固化甚至收缩，但在志愿者团队里，能认识很多优秀的人，拓展自己的视野。而且这个平台不仅能提供学习机会，还能有展示自己、实现自我的机会，比如参与一些比赛，这些不同阶段的体会，一直作为动力支撑着我坚持这份工作。我平时工作比较忙，大多时候只有周末能参与讲解。</p>
+                </div>
+            </div>
+
+            <div class="talk-section">
+                <h2 class="talk-answer">02 专耕</h2>
+                <div class="talk-answer">
+                    <p>组员：对您来说，摸透或者熟悉一个展馆大概需要多长时间？至今为止您讲过几个展馆了？</p>
+                    <p>何逵：如果只是学习一个新展馆的基础入门内容，比如背诵那一摞讲稿，大多数人用半个月到一个月的时间应该就能记住，但这只是一个开始。如果想把这些知识真正融入自己的知识体系，在不同方面或学科上做适当延伸，反过来辅助讲解，让讲解更有深度、更有温度，能和观众产生更多共鸣，那就需要非常长的时间，甚至要一直不断积累和学习。甘肃省博物馆的常设展厅有 5 个，分别是甘肃丝绸之路文明展、甘肃彩陶展、佛教艺术展、古生物化石展和红色甘肃展，目前我参与讲解的是其中 3 个，一开始讲的是甘肃丝绸之路文明展，后来又讲了甘肃彩陶展，参加完全国红色故事讲解大赛后，对红色历史有了更多学习和了解，就又承担了红色甘肃展的讲解工作。</p>
+                    <p>组员：这三个展馆给您带来的感受有什么不同？</p>
+                    <p>何逵：甘肃丝绸之路文明展是以丝绸之路为主题、以时间为主线的，有点类似于介绍甘肃历史的通史展。讲这个展厅的时候，更多的是能让自己的情怀得到释放，会为家乡甘肃在中华文明历史中光辉灿烂的发展历程感到满满的骄傲和自豪。我们能看到先祖们创造的璀璨文明，时隔一两千年甚至三千年，依然能呈现在现代人面前，比如中国旅游图形标志铜奔马，就出土在甘肃、展示在省博，讲起它的时候，那种自豪感尤其强烈。甘肃彩陶展更多的是史前文物，一开始我和大多数人一样，觉得这些 “坛坛罐罐” 很普通，没什么艺术感和审美价值。但深入了解后才发现自己错了，我们现在的生活非常丰富，接触的物质、精神、艺术层面的东西都很广阔，所以会觉得这些泥土做的器物很基础。但顺着时光往前追溯就会发现，今天多姿多彩的生活、丰富的物质世界，很多原点都能追溯到史前先民的生活中，而这些陶器就留下了他们生活的点点滴滴。而且甘肃被称为 “彩陶之乡”，彩陶文化从距今 8000 年左右的大地湾开始，历经仰韶、马家窑等多个时期，直到距今 2500 年左右的沙井才结束，发展了 5500 年以上，其中马家窑文化更是把彩陶艺术推向了巅峰，这种清晰可见的文明传承链条，在任何文明或民族的发展历程中都是难能可贵的，所以讲彩陶展的时候，心里满是感慨和骄傲。红色甘肃展厅主要讲的是甘肃省的红色革命史，从 1911 年辛亥革命一直讲到兰州解放，分五个单元。甘肃的红色资源很独特，比如这里是红军长征的落脚点、北上抗日的出发点，也是当时硕果仅存的红色革命根据地。了解这些红色历史人物和事件的时候，我总会有很多情感在里面。比如解放兰州的兰州战役，主战场分布在兰州市南边的山脉，其中沈家岭战场争夺最为激烈，那里地形险要，山顶最窄的地方只能通过一辆汽车。当时担任主攻的 31 团团长王学礼，在战斗最后时刻带着剩余战士冲锋时，被炮弹炸伤腹部牺牲，而他牺牲的地方再往前走几十米，就能到达山梁高点看到兰州城区。我专门去实地看过，也去了华林山烈士陵园、兰州战役纪念馆，看到那些历史遗迹和纪念碑，心里非常感动。所以讲红色甘肃展厅的时候，我更多的愿望是让现代人铭记这段历史，记住那些为城市解放、民族独立付出的英雄们。</p>
+              <div class="talk-img">
+                    <img src="获奖照.jpg" alt="获奖照" onclick="openImg(this.src)">
+              </div>
+                    <p>组员：我们了解到您在 2018 年底参加了 “全国红色故事讲解员大赛”，当时离您加入志愿服务队已经近十年了，这十年的志愿服务给您带来的最大变化是什么？</p>
+                    <p>何逵：最大的变化之一是，参加志愿者之前，我已经很多年没有认认真真读过一本书了，都忘了有多久。但因为做志愿者需要查阅资料，而且这些资料又都是自己感兴趣的，就像是带着疑问找答案，所以那段时间我确实沉下心看了不少书，这个收获非常大。另外，还有一些潜移默化的变化，比如知识体系的建立、语言表达能力、现场应对能力等，这些变化不会因为讲了一两场、一两个月就显现出来，但长期坚持下来，一定会带来很多正向影响。至于比赛选拔，主要是省博根据平时的讲解表现、专业积累等综合考量后推荐的，我也很感谢这个机会。</p>
+                    <p>组员：大赛的流程是怎么样的？哪个环节让您印象最深？当时和您一起在舞台上的还有 80 后、90 后、00 后的讲解员，有医生、职员，甚至还有小学生，您有没有印象特别深刻的人？</p>
+                    <p>何逵：大赛有初赛、复赛等环节，印象最深的是颁奖活动中的一个展示环节。当时导演组了解了我们每个参赛选手的个人情况和职业经历，根据我们的特质构思了节目。因为我是铁路工作者，舞台设计了一个动车模型，从侧面开到中央，我和另外三位不同年龄阶段的选手从动车上下来，分别介绍自己的身份，最后一起表达要把红色故事讲遍全中国的意愿，这种不同年龄阶段的组合，也有着薪火传承的寓意，让我印象很深刻。和我一起参赛的选手来自各行各业，都非常优秀，能和他们交流、学习，也是一段很宝贵的经历。</p>
+              <div class="talk-img">
+                    <img src="比赛现场.jpg" alt="比赛现场" onclick="openImg(this.src)">
+              </div>
+                    <p>组员：比赛过程中讲解红色故事，和在馆内讲解的感受有差别吗？会不会有紧张和压力感？</p>
+                    <p>何逵：差别肯定是有的。比赛的初赛稿子是提前按照组委会通知准备的，准备时间比较充足，我讲的是陇上革命先烈王孝锡的故事，之前我对他了解不多，所以那段时间查阅了很多资料，包括他的生平介绍和其他展馆里关于他的信息展示，最后自己整理成了讲稿。尤其是他的那封绝笔信，我在准备过程中反复背诵记忆，走路、开车的时候都在琢磨，很多时候不自觉地就会流泪。但在舞台上，更多的是关注自己的比赛状态，反而没有平时训练时那种深刻的情感体会。紧张和压力肯定是有的，来自全国各省的选手水平都很高，能站在那个舞台上，既是挑战也是学习。</p>
+                    <p>组员：您还记得那封绝笔信的内容吗？</p>
+                    <p>何逵：好久没背过了，但大概还记得，内容是 “纵有垂天翼，难脱今夜险。问苍天何不行方便，玉飞云驾慧船，帮我直到日月边。取来烈火千万句，看黑暗世界化作尘烟。出铁笼，看满腔热血洒遍地北天南。一夕风波路三千，把家园骨肉齐抛闪。而去也，没千年。” 其实王孝锡牺牲的地方就在现在兰州市白银路明大往西大致那一片的山坡上，有时候开车路过那里，我都会忍不住朝那个方向看，心里很有感触。</p>
+                    <p>组员：您是西北地区唯一一位获得 “金牌志愿讲解员” 称号的志愿者，听到这个结果的时候心情如何？这个结果对您来说意味着什么？</p>
+                    <p>何逵：首先肯定是很高兴，也有点意外，因为全国各省的选手水平都很高，能拿到这个名次，确实挺惊喜的。当时在比赛氛围里，也没想太多其他的，更多的是专注于比赛本身。现在回头看，这个称号对我来说既是荣誉，也是一种责任，让我更清楚自己要把红色故事讲得更好，把甘肃的文化传播得更远。</p>
+              <div class="talk-img">
+                    <img src="培训.jpg" alt="培训" onclick="openImg(this.src)">
+              </div>
+                    <p>组员：获得这个荣誉称号后，您的志愿讲解生活有没有发生什么改变？</p>
+                    <p>何逵：有一些小小的改变，比如会成为大家关注的焦点，有时候也会被当成学习的榜样，还会参与一些更多的活动。总的来说，压力和动力都有，压力是觉得自己要做得更好，不能辜负这个称号；动力则是让我更有信心坚持下去，在讲解道路上不断进步。</p>
+                    
+                    <p>组员：之后有没有什么让您印象深刻的事情？</p>
+                    <p>何逵：有的，第二年组织全国性比赛的甘肃省选拔赛时，我被邀请去做评委。一开始挺担心的，不知道该怎么做好评委，尤其是自己刚参加完第一届比赛，怕不能很好地帮助第二届选手展示水平、讲好甘肃故事。但真正坐在评委席上，我才发现这也是一种学习，以前是站在舞台上看比赛，现在是从评委的视角，能有不同的感受和角度，也发现了自己还有很多不足，这也给了我更多学习的动力。</p>
+                    <p>组员：您认为做好一名志愿讲解员需要具备哪些条件？最重要的是什么？您又如何锻炼自己在这方面的能力？</p>
+                    <p>何逵：中宣部曾经有过 “五好讲解员” 的活动，那五点要求已经说得非常细致准确了，能做好那五点，基本就具备了优秀讲解员的基础。要说最重要的，其实很难提炼，比如知识积累、在本职岗位上发挥榜样作用、坚持下去等等，做任何事都一样，简单的事情重复做，重复的事情认真做，我相信都能做好。我们毕竟是业余选手，没有太多时间进行专业训练，但坚持参与讲解、融入这个氛围、认真对待每一次讲解，就是对自己讲解能力不断完善的一种推动。平时我也会通过查阅资料、向专业研究员请教、和其他志愿者交流等方式锻炼自己的能力。</p>
+                </div>
+            </div>
+
+            <div class="talk-section">
+                <div class="talk-question">03 坚守</div>
+                <div class="talk-answer">
+                    <p>组员：您的讲解场次已经超过 900 场了，很多展厅的结构和故事都熟稔于心，在不断重复讲解相似内容的过程中，会不会觉得枯燥？</p>
+                    <p>何逵：其实我和身边长期坚持在志愿者岗位的老师都没有觉得枯燥这个问题。志愿者团队本身就是一个大浪淘沙的过程，2008 年第一批招募的 80 多名志愿者，现在依然在展厅讲解的只有 6 名老师，能留下来的，都是对这份工作抱有极大热情的人。而且讲解并不是一成不变地重复，我们自己也在不断成长、学习、查阅资料、查证信息，会对讲解内容不断完善和修正，每次讲解都能有新的感悟，所以不会觉得枯燥。</p>
+                    <p>组员：在讲解的这么多场次当中，有没有碰到过比较难控制的场面？您怎么应对？</p>
+                    <p>何逵：展厅里有管理员和其他工作人员维护秩序，其实没有特别难以控制的情况发生。不过这两年甘肃文旅发展得很好，尤其是暑期、节假日，很多外地游客来甘肃游玩，甘肃省博物馆往往是他们的首选，所以旺季的时候展厅观众非常多，在秩序组织上会有一些不可控变量。这种时候，我们讲解时会格外关注观众的参观秩序和安全，提醒大家有序参观，避免拥挤、踩踏等情况发生，同时也会配合博物馆工作人员做好人流疏导。总体来说，日常的参观秩序还是非常良好的。</p>
+                    <p>这些对您来说是最困难的吗？如果不是，最困难的是什么？</p>
+                    <p>何逵：这些都不算最困难的。对我来说，最困难的是如何在长期坚持中，始终保持对讲解工作的敬畏与热忱，如何在 “简单的事情重复做” 中，做到 “重复的事情认真做”。讲解的门槛其实不高，把稿子背下来照本宣科也能讲，但要讲好，在内容选取、语言特色、节奏把控上都需要不断打磨，这才是最难的，也需要长期的积累。</p>
+              <div class="talk-img">
+                    <img src="铁路.jpg" alt="铁路" onclick="openImg(this.src)">
+              </div>
+                    <p>组员：您的本职工作是铁路地勤机械师，和志愿讲解差别很大，您平时工作忙吗？日常中如何平衡铁路工作与志愿讲解？</p>
+                    <p>何逵：我的本职工作确实非常忙，所以大多数时候，我都只能利用周末的时间去博物馆做志愿讲解。平衡的关键还是在于热爱和坚持，因为真心喜欢这份志愿工作，所以会想办法挤出时间，合理安排好本职工作和志愿讲解的时间，不让两者互相冲突。</p>
+                    <p>组员：就您个人来说，志愿讲解员的意义是什么？人们常说 “中华文明，博大精深”，您作为博物馆讲解员如何看待这句话？您觉得您在文化传承的过程中扮演怎样的角色？</p>
+                    <p>何逵：从个人角度来说，我们每个人去陌生城市，对这个城市的印象可能来自很多小事，比如问路人、公共设施、本地人的态度，也可能来自博物馆里的志愿者讲解。如果外地游客在省博能遇到一群公益免费、讲解得又好的志愿者，可能会给他们留下很好的城市印象，这就是我们能为家乡做的一点小事。我觉得 “中华文明，博大精深” 这句话非常有道理，尤其是在讲解过程中，从丝绸之路的璀璨文明，到彩陶文化的源远流长，再到红色历史的厚重底蕴，都能深刻感受到中华文明的悠久历史和丰富内涵。志愿讲解员既是文化的传承者，也是传播者，志愿者工作本身和 “志愿者” 这个名字，就是中华文化优秀传统的体现，里面包含着奉献、无私的精神，我们专注地做好这件事，本身就是对优秀文化的一种践行。</p>
+                </div>
+            </div>
+
+            <div class="talk-section">
+                <h2 class="talk-answer">04 收获</h2>
+                <div class="talk-answer">
+                    <p>组员：咱们省博目前有多少位像您一样的志愿讲解员？您觉得是什么让你们走到了一起？</p>
+                    <p>何逵：目前在册的志愿讲解员大概有 1000 人左右，但曾经注册过的老师远不止这个数字，有些老师因为工作、就业、上学、家庭等原因，无法继续从事这份工作。志愿者们来自各行各业，有医生、职员、学生、退休老人等等，年龄跨度也很大。让我们走到一起的最大共同点就是喜欢，大家都对文博、对历史有着浓厚的兴趣。和他们在一起我觉得很放松、很高兴，比如年底或者世界文化遗产日、世界博物馆日、志愿者日等有纪念意义的日子，博物馆会组织活动，大家会一起交流讲解心得、探讨文物故事。前些年还有 “志愿者万里行” 活动，博物馆会选出服务时长、综合评价靠前的老师，组织去其他博物馆参观交流，和志同道合的伙伴一起出行，互动交流的感觉非常棒。</p>
+                    <p>组员：有没有哪一个瞬间让您觉得做志愿讲解员"值了"？</p>
+                    <p>何逵：有啊，最简单的就是在一些网络平台上，会看到观众为我们志愿者拍摄的讲解视频，还有一些表扬我们工作的评价，比如 “讲得真好，跟着学到了很多”“甘肃有这样的志愿者太暖心了” 之类的。看到这些，心里就会一暖，这是对我们工作最朴素也最珍贵的认可，那一刻就觉得所有的付出都值得了。</p>
+              <div class="talk-img">
+                    <img src="合照.jpg" alt="合照" onclick="openImg(this.src)">
+              </div>              
+                    <p>组员：今年是您参与志愿服务的第17个年头，您觉得是什么支撑您走过了这17年？</p>
+                    <p>何逵：支撑我走下来的，主要是对历史文化的热爱，以及从工作中获得的价值认同。当自己的讲解能引发观众共鸣，能让更多人了解和热爱家乡文化、红色历史，这种被需要、被看见的感觉，是非常强大的动力。这 17 年对我来说，是不断学习、不断成长的 17 年，也是充满温暖和感动的 17 年。它让我重新审视了自己，丰富了知识体系，提升了个人能力，还结交了很多志同道合的朋友，让我的生活变得更加充实有意义。最大的收获就是找到了自我价值，在文化传播的过程中实现了个人成长。给予我最大支持的是我的家人，他们从来没有因为我周末都耗在博物馆而抱怨，反而一直非常理解和包容，这种支持是我坚守下去的坚实后盾。</p>
+                    <p>组员：我们了解到您家里还有一对双胞胎女儿，您觉得您的这份服务经历对她们来说，或者说对您的其他家人们来说有什么样的影响？</p>
+                    <p>何逵：影响肯定是有的，尤其是女儿们小的时候，我经常带她们去博物馆。虽然她们年纪小，但我想她们会用自己的视角观察展厅里的文物和人群，这种耳濡目染，应该会让她们对历史文化产生敬畏和热爱，这对她们的成长也是有好处的。家人在我的影响下，也更加关注文博事业，有时候还会和我交流讲解中的趣事，这份相互影响也让家庭氛围更加融洽。</p>
+                    <p>组员：在未来，您在志愿讲解这方面还有没有什么新的规划或者目标？</p>
+                    <p>何逵：核心规划就是坚持，这是做志愿者工作最重要的一点。我曾经跟志愿者同事开玩笑，希望自己能最少干够 30 年，如果到时候省博能发一张证书给我，我就很高兴了。我离 70 岁的年龄限制还有很长一段路要走，现在没想太多遥远的事情，首先就是做好当下的每一次讲解，能坚持多久就坚持多久，只要还能站在展厅里，还能为文化传承出一份力，我就不会停下脚步。</p>
+                    <p>组员：是否想过自己有一天会告别讲解员这个角色？那一天来临的时候，您会以什么样的心态去面对？</p>
+                    <p>何逵：肯定想过，全国的志愿者工作大多有年龄要求，到 70 岁就不能再从事了，这是客观原因。真到了那一天，我会尽量平和地去面对，毕竟已经为这份热爱付出了很多年，也收获了很多，没有遗憾。我会把这份经历珍藏在心里，也会继续关注省博的志愿讲解工作，为其他志愿者朋友加油鼓劲。</p>
+                    <p>组员：如果让您对未来的自己说一句话，您会说什么？</p>
+                    <p>何逵：好好珍惜，别矫情。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 聆听何逵（手动滑动双图） -->
+    <section id="listen" class="section">
+        <h2 class="sect-title">聆听何逵</h2>
+        <div class="listen-grid">
+            <!-- 1 铜奔马 -->
+            <div class="listen-card">
+                <div class="slider-box">
+                    <div class="slider-inner">
+                        <img src="铜奔马识别图.jpg" alt="铜奔马主图" onclick="openImg(this.src)">
+                        <img src="甘肃·铜奔马.jpg" alt="铜奔马细节" onclick="openImg(this.src)">
+                    </div>
+                    <button class="slider-btn prev" onclick="move(this,-1)">‹</button>
+                    <button class="slider-btn next" onclick="move(this,1)">›</button>
+                </div>
+                <div class="listen-card-content">
+                    <h3>铜奔马</h3>
+                    <p>铜奔马，又名马踏飞燕等，为东汉青铜器，国宝级文物，1969年10月出土于甘肃省武威市雷台汉墓，现藏于甘肃省博物馆，为甘肃省博物馆镇馆之宝。</p>
+                </div>
+            </div>
+
+            <!-- 2 鲵鱼纹彩陶瓶 -->
+            <div class="listen-card">
+                <div class="slider-box">
+                    <div class="slider-inner">
+                        <img src="鲵鱼纹彩陶瓶识别图.jpg" alt="彩陶瓶主图" onclick="openImg(this.src)">
+                        <img src="甘肃·鲵鱼纹彩陶瓶.jpg" alt="彩陶瓶纹饰" onclick="openImg(this.src)">
+                    </div>
+                    <button class="slider-btn prev" onclick="move(this,-1)">‹</button>
+                    <button class="slider-btn next" onclick="move(this,1)">›</button>
+                </div>
+                <div class="listen-card-content">
+                    <h3>鲵鱼纹彩陶瓶</h3>
+                    <p>鲵鱼纹彩陶瓶是甘肃省博物馆收藏的仰韶文化晚期（距今约5500-5000年）彩陶器物，1958年出土于甘谷县西坪遗址。</p>
+                </div>
+            </div>
+
+            <!-- 3 莲花形玻璃托盏 -->
+            <div class="listen-card">
+                <div class="slider-box">
+                    <div class="slider-inner">
+                        <img src="莲花形玻璃托盏识别图.jpg" alt="托盏主图" onclick="openImg(this.src)">
+                        <img src="甘肃·莲花形玻璃托盏.jpg" alt="托盏细节" onclick="openImg(this.src)">
+                    </div>
+                    <button class="slider-btn prev" onclick="move(this,-1)">‹</button>
+                    <button class="slider-btn next" onclick="move(this,1)">›</button>
+                </div>
+                <div class="listen-card-content">
+                    <h3>莲花形玻璃托盏</h3>
+                    <p>莲花形玻璃托盏为元代文物，现藏甘肃省博物馆，1999年出土于定西市漳县汪世显家族墓（墓主汪惟贤为元代荣禄大夫、大司徒），属国宝级文物。</p>
+                </div>
+            </div>
+
+            <!-- 4 东罗马神人纹鎏金银盘 -->
+            <div class="listen-card">
+                <div class="slider-box">
+                    <div class="slider-inner">
+                        <img src="东罗马神人纹鎏金银盘识别图.jpg" alt="银盘主图" onclick="openImg(this.src)">
+                        <img src="甘肃·东罗马神人纹鎏金银盘.jpg" alt="银盘细节" onclick="openImg(this.src)">
+                    </div>
+                    <button class="slider-btn prev" onclick="move(this,-1)">‹</button>
+                    <button class="slider-btn next" onclick="move(this,1)">›</button>
+                </div>
+                <div class="listen-card-content">
+                    <h3>东罗马神人纹鎏金银盘</h3>
+                    <p>东罗马鎏金银盘是甘肃省博物馆收藏的金属器皿，1988年出土于靖远县黄河古渡口附近，口径31厘米、高4.9厘米、重3190克。</p>
+                </div>
+            </div>
+
+            <!-- 5 人头形器口彩陶瓶 -->
+            <div class="listen-card">
+                <div class="slider-box">
+                    <div class="slider-inner">
+                        <img src="人头形器口彩陶瓶.jpg" alt="人头瓶主图" onclick="openImg(this.src)">
+                        <img src="甘肃·人头形器口彩陶瓶.jpg" alt="人头瓶器口" onclick="openImg(this.src)">
+                    </div>
+                    <button class="slider-btn prev" onclick="move(this,-1)">‹</button>
+                    <button class="slider-btn next" onclick="move(this,1)">›</button>
+                </div>
+                <div class="listen-card-content">
+                    <h3>人头形器口彩陶瓶</h3>
+                    <p>人头形器口彩陶瓶，是甘肃省博物馆的镇馆之宝，它1973年出土于甘肃秦安大地湾遗址，是大地湾遗址出土的上千件陶器中唯一一件塑有人像的葫芦形彩陶瓶（截至2021年）。</p>
+                </div>
+            </div>
+        </div>
+        <!-- 新增注释 -->
+        <p style="text-align:center; margin-top:30px; color:var(--minor); font-size:0.95em;">
+            此部分使用了AR技术，可通过扫描二维码观看。
+        </p>
+    </section>
+
+    <!-- 相关报道 -->
+    <section id="news" class="section">
+        <h2 class="sect-title">相关报道</h2>
+        <div class="news-list">
+            <a class="news-item" href="https://mp.weixin.qq.com/s/hkAHa5j-H0Uxk3RoxT3Cqw" target="_blank" rel="noopener">
+                <div class="news-header">
+                    <h3 class="news-title">1颗真心，900次讲解，17年坚守|何逵：铁路上的“金牌志愿讲解员”</h3>
+                    <span class="news-date">2025-12-05</span>
+                </div>
+                <p class="news-content">““好好珍惜，别矫情。”这是何逵给未来的自己最朴素的寄语。17年坚守、900场讲解，他的一颗真心始终为博物馆而滚烫。”</p>
+                <p class="news-source">来源：融媒新声报</p>
+            </a>
+
+            <a class="news-item" href="https://mp.weixin.qq.com/s/xh5YKdxTQZK4fn9C0vyGsQ" target="_blank" rel="noopener">
+                <div class="news-header">
+                    <h3 class="news-title">“不忘初心、牢记使命” | 从机械师到“金牌志愿讲解员”——记甘肃省博物馆志愿者何逵</h3>
+                    <span class="news-date">2019-08-07</span>
+                </div>
+                <p class="news-content">让红色故事在千里铁道线上传唱不息，这是何逵作为一名红色故事传唱人不变的初心和永恒的坚守；让红色基因在新时代国铁动脉上扎根传承，这是何逵作为一名铁路工作者始终牢记的使命和承担的责任。</p>
+                <p class="news-source">来源：甘博志愿者</p>
+            </a>
+
+            <a class="news-item" href="https://mp.weixin.qq.com/s/dhVnAyRXypZ12P-xSApKqg" target="_blank" rel="noopener">
+                <div class="news-header">
+                    <h3 class="news-title">全国红色故事讲解员大赛丨甘博志愿者荣获西北唯一“金牌志愿讲解员”称号</h3>
+                    <span class="news-date">2019-03-01</span>
+                </div>
+                <p class="news-content">“墨汁为什么这么甜？因为真理的味道是甜的。从历史到今天，追寻真理的脚步从没停止，从上海出发，红色革命的峥嵘历程一直延续。”</p>
+                <p class="news-source">来源：甘肃省博物馆</p>
+            </a>
+
+            <a class="news-item" href="https://mp.weixin.qq.com/s/VjqBUI2KIsU2xYeZzSW9qg" target="_blank" rel="noopener">
+                <div class="news-header">
+                    <h3 class="news-title">甘博志愿者何逵亮相全国红色故事讲解员大赛集中展示活动</h3>
+                    <span class="news-date">2019-03-01</span>
+                </div>
+                <p class="news-content">2月28日上午，全国红色故事讲解员大赛集中展示活动在上海拉开帷幕。“金牌讲解员”和“金牌志愿讲解员”现场讲述了一个个动人的红色故事。甘肃省博物馆志愿者何逵荣获“金牌志愿讲解员”荣誉称号，也是西北地区唯一获此殊荣的志愿者，亮相集中展示活动。</p>
+                <p class="news-source">来源：甘肃省文物局</p>
+            </a>
+
+            <a class="news-item" href="https://mp.weixin.qq.com/s/0PcOuEy3UnBZBPX6nOXlKQ" target="_blank" rel="noopener">
+                <div class="news-header">
+                    <h3 class="news-title">【倾听兰辆】让红色基因在国铁动脉上扎根传承</h3>
+                    <span class="news-date">2019-08-23</span>
+                </div>
+                <p class="news-content">何逵是兰州局集团公司兰州车辆段兰州西动车运用所的地勤机械师，主要负责动车所工具、材料的收发管理。初见何逵时，他正在整理工具、材料，身材高大魁梧、眼神坚定俊逸，是一个地道的西北汉子，与文绉绉的讲解员似乎有点不搭界，唯一能让我们感受文化基因的是他那副嵌在鼻梁上的眼镜。</p>
+                <p class="news-source">来源：兰州车辆段</p>
+            </a>
+        </div>
+    </section>
+</div>
+
+<!-- 图片放大遮罩 -->
+<div id="imgModal" onclick="closeImg()">
+    <img id="modalImg" src="" alt="放大图片">
+</div>
+
+<footer>
+    <p>&copy; 2025 志愿讲解员何逵 | 传承文明 · 启迪未来</p>
+</footer>
+
+<script>
+/* 导航切换 */
+document.addEventListener('click',function(e){
+    const link=e.target.closest('.nav-item');
+    if(!link) return;
+    e.preventDefault();
+    const id=link.getAttribute('href').slice(1);
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(a=>a.classList.remove('active'));
+    link.classList.add('active');
+});
+
+/* 首页：点击图标切换照片 */
+const thumbs = document.querySelectorAll('.thumb');
+const mainImg = document.getElementById('galleryMain');
+
+function switchImg(el, idx){
+    mainImg.src = el.src;
+    thumbs.forEach(t=>t.classList.remove('active'));
+    el.classList.add('active');
+}
+
+/* 手动滑动双图 */
+function move(btn,dir){
+    const box   = btn.parentElement;
+    const inner = box.querySelector('.slider-inner');
+    const total = inner.children.length;
+    const unit  = 100 / total;
+    let   x     = parseFloat(inner.dataset.x || 0);
+    x += dir * unit;
+    if(x < 0) x = 0;
+    if(x > unit * (total-1)) x = unit * (total-1);
+    inner.style.transform = `translateX(-${x}%)`;
+    inner.dataset.x = x;
+}
+
+/* 图片放大与关闭 */
+function openImg(src){
+    const modal = document.getElementById('imgModal');
+    document.getElementById('modalImg').src = src;
+    modal.style.display = 'flex';
+}
+function closeImg(){
+    document.getElementById('imgModal').style.display = 'none';
+}
+</script>
+</body>
+</html>
